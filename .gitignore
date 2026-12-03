@@ -1,0 +1,25 @@
+# Segreti: la chiave del gateway non va mai pubblicata
+.env
+.env.*
+
+# Dipendenze (si reinstallano con npm install)
+node_modules/
+
+# Generati in esecuzione
+# demo-app/ si ricrea da demo-template/ con "npm run demo" (ha un suo repository git)
+demo-app/
+# ultima risposta grezza dell'agente, per la diagnosi
+.sonar-ultima-risposta.txt
+test-results/
+playwright-report/
+
+# Log
+*.log
+npm-debug.log*
+
+# Sistema operativo ed editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

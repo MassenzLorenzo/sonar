@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sonar è l’assistente di programmazione per persone non vedenti: si usa a voce, l’AI scrive il codice e Sonar racconta e verifica quello che ha fatto.">
+  <title>Sonar · assistente di programmazione per non vedenti</title>
+  <link rel="stylesheet" href="/vendor/fonts/latin-700.css">
+  <link rel="stylesheet" href="/vendor/fonts/latin-500.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-state="idle">
+  <!-- Introduzione animata: decorativa, si salta con qualsiasi tasto, assente con "movimento ridotto". -->
+  <div id="intro" class="intro" aria-hidden="true">
+    <div class="intro-rings"><i></i><i></i><i></i></div>
+    <div class="intro-word">sonar<span>.</span></div>
+    <p class="intro-tag">L’assistente di programmazione per persone non vedenti.</p>
+    <p class="intro-skip">Premi un tasto per iniziare</p>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1 class="wordmark">sonar<span class="wordmark-dot" aria-hidden="true">.</span></h1>
+      <p class="tagline">L’assistente di programmazione per persone non vedenti: parli, l’AI scrive il codice, Sonar ti dice a voce cosa ha fatto e se funziona.</p>
+    </div>
+    <dl class="status" aria-label="Stato">
+      <div class="chip"><dt>Modello</dt><dd id="st-model">…</dd></div>
+      <div class="chip"><dt>Test</dt><dd id="st-tests">…</dd></div>
+      <div class="chip"><dt>Avvisi in coda</dt><dd id="st-queue">0</dd></div>
+      <div class="chip"><dt>Attività</dt><dd id="st-busy">pronto</dd></div>
+    </dl>
+  </header>
+
+  <main class="layout">
+    <section class="stage-panel" aria-labelledby="h-talk">
+      <h2 id="h-talk" class="sr-only">Parla con Sonar</h2>
+      <div id="stage-canvas" class="stage">
+        <p class="stage-fallback">Avatar 3D non disponibile in questo browser.</p>
+        <div class="stage-badge" aria-hidden="true">
+          <span class="spinner"></span>
+          <span class="dot"></span>
+          <span id="stage-label">Pronto</span>
+          <span id="thinking-time" class="time"></span>
+        </div>
+      </div>
+
+      <button id="talk" type="button" class="talk" aria-describedby="talk-help">
+        <svg class="mic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/>
+        </svg>
+        <span id="talk-label">Tieni premuto Spazio per parlare</span>
+      </button>
+      <p id="talk-help" class="hint">Tieni premuto Spazio, oppure questo pulsante, e parla in italiano. Rilascia per inviare.</p>
+    </section>
+
+    <section class="side" aria-label="Risposte e comandi">
+      <div class="card answer">
+        <h2 id="h-last">Risposta di Sonar</h2>
+        <p id="last" class="last" aria-live="polite" aria-atomic="true">Pronto. Di' "aiuto" per sentire i comandi.</p>
+        <p id="alert" class="sr-only" aria-live="assertive" aria-atomic="true"></p>
+        <p id="status-live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+        <pre id="code" class="code" hidden aria-label="Riga di codice"></pre>
+      </div>
+
+      <div class="card history-card">
+        <h2 id="h-history">Cronologia</h2>
+        <ol id="history" class="history" aria-labelledby="h-history"></ol>
+      </div>
+
+      <details class="card keys-card">
+        <summary>Scorciatoie e comandi</summary>
+        <ul class="keys">
+          <li><kbd>Spazio</kbd> tenuto premuto: parla</li>
+          <li><kbd>Esc</kbd>: ferma la voce</li>
+          <li><kbd>R</kbd>: ripeti l'ultimo messaggio</li>
+          <li><kbd>N</kbd>: riga di codice successiva</li>
+          <li><kbd>H</kbd>: aiuto, elenco dei comandi</li>
+          <li><kbd>S</kbd>: stato (modello, ultima azione, test)</li>
+        </ul>
+        <ul class="commands">
+          <li><strong>Modificare:</strong> "Aggiungi…", "Modifica…", "Correggi l'errore", "Conferma" o "Scarta" per le modifiche grandi, "Annulla", "Rifai"</li>
+          <li><strong>Capire:</strong> "Cosa hai cambiato?", "Più dettagli", "Leggi il codice" e poi "Avanti", "Panoramica del progetto", "Storia delle modifiche"</li>
+          <li><strong>Controllare:</strong> "Verifica", "Com'è la pagina?", "Leggi la pagina come uno screen reader", "Controlla l'accessibilità", "Correggi l'accessibilità"</li>
+          <li><strong>Gestire:</strong> "Stato", "Novità?", "Non disturbare", "Risposte brevi" o "dettagliate", "Parla più veloce" o "più lento", "Disattiva la voce", "Ripeti", "Stop"</li>
+        </ul>
+        <p><a id="demo-link" href="http://localhost:5173" target="_blank" rel="noopener">Apri l'app demo in una nuova scheda</a></p>
+        <p class="muted credit">Avatar: modello "RobotExpressive" di Tomás Laulhé (CC0).</p>
+      </details>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script type="module" src="robot.js"></script>
+</body>
+</html>

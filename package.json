@@ -1,0 +1,22 @@
+{
+  "name": "sonar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sonar: lo strato accessibile sopra un agente AI di coding",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node scripts/reset-demo.js && node server.js",
+    "reset-demo": "node scripts/reset-demo.js",
+    "models": "node scripts/models.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@fontsource/space-grotesk": "^5.1.0",
+    "axe-core": "^4.10.2",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "playwright": "^1.65.2",
+    "three": "^0.170.0"
+  }
+}

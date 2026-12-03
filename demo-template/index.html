@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le mie attività</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Le mie attività</h1>
+    <form id="new-todo-form">
+      <label for="new-todo">Nuova attività</label>
+      <input id="new-todo" type="text" autocomplete="off" placeholder="Es. Comprare il latte">
+      <button type="submit">Aggiungi</button>
+    </form>
+    <ul id="todo-list"></ul>
+    <p id="counter" aria-live="polite"></p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
